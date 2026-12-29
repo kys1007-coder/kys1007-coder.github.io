@@ -115,6 +115,62 @@
     });
   });
 
+  /* Lightbox modal for published Optica representative figures */
+  var lightbox = document.getElementById("fig-lightbox");
+  var lbImg = document.getElementById("fig-lightbox-img");
+  var lbCaption = document.getElementById("fig-lightbox-caption");
+  var lbDoi = document.getElementById("fig-lightbox-doi");
+  var lbClose = document.getElementById("fig-lightbox-close");
+  var lastTrigger = null;
+
+  function closeLightbox() {
+    if (!lightbox || !lightbox.open) return;
+    lightbox.close();
+  }
+
+  if (lightbox && lbImg && lbCaption && lbClose) {
+    document.querySelectorAll("[data-lightbox-src]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        lastTrigger = btn;
+        lbImg.setAttribute("src", btn.getAttribute("data-lightbox-src") || "");
+        lbImg.setAttribute("alt", btn.getAttribute("data-lightbox-alt") || "");
+        lbCaption.textContent = btn.getAttribute("data-lightbox-caption") || "";
+        var doi = btn.getAttribute("data-lightbox-doi") || "";
+        if (lbDoi) {
+          if (doi) {
+            lbDoi.setAttribute("href", doi);
+            lbDoi.hidden = false;
+          } else {
+            lbDoi.hidden = true;
+          }
+        }
+        if (typeof lightbox.showModal === "function") {
+          lightbox.showModal();
+        } else {
+          lightbox.setAttribute("open", "");
+        }
+      });
+    });
+
+    lbClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+    lightbox.addEventListener("close", function () {
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        try {
+          lastTrigger.focus({ preventScroll: true });
+        } catch (_) {
+          lastTrigger.focus();
+        }
+      }
+    });
+  }
+
   /* Sync CSS --nav-h to real header height for exact anchor scroll clearance */
   var header = document.querySelector(".site-header");
   function syncNavHeight() {
@@ -126,7 +182,7 @@
   }
   syncNavHeight();
 
-  /* Deterministic section scrollspy (handles hero top & short bottom sections reliably) */
+  /* Deterministic section scrollspy */
   var navLinks = Array.prototype.slice.call(
     document.querySelectorAll('.site-nav a[href^="#"]')
   );
