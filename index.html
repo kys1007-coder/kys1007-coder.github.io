@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
-  <noscript><style>.copy-btn, .bib-toggle, .fig-zoom-hint { display: none !important; } .fig-frame { cursor: default !important; pointer-events: none !important; }</style></noscript>
+  <noscript><style>.copy-btn, .bib-toggle { display: none !important; }</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -243,17 +243,6 @@
           </p>
         </div>
 
-        <figure class="research-figure research-figure--banner">
-          <button type="button" class="fig-frame" data-lightbox-trigger aria-label="Enlarge Figure 1: End-to-end Optical I/O and RF-Photonic Co-Design Stack">
-            <img src="./figures/optical_io_architecture.svg" alt="System diagram linking measured 1550 nm coherent optical receivers, 50-ohm flip-chip RF-photonic co-packaging, and equalized WDM optical link models" width="960" height="248" decoding="async">
-          </button>
-          <figcaption class="fig-caption">
-            <span class="fig-tag">FIG. 01 &middot; ARCHITECTURE</span>
-            <span>End-to-end signal chain connecting measured 1550&nbsp;nm receiver physics, 50&nbsp;&Omega; flip-chip RF co-packaging, and equalized WDM link budgets.</span>
-            <span class="fig-zoom-hint" aria-hidden="true">Click to enlarge</span>
-          </figcaption>
-        </figure>
-
         <div class="research-stack">
           <article class="research-card">
             <div class="research-header">
@@ -270,28 +259,16 @@
             </p>
             <ul class="research-list">
               <li>
-                <span class="ev-pill ev-pill--measured">Measured</span>
                 Measured <strong>34.5&nbsp;dB</strong> shot-noise clearance above the electrical noise floor at <strong>100&nbsp;MHz</strong>
                 with <strong>1.03&nbsp;&mu;W</strong> local oscillator power per detector, verifying linear heterodyne SNR scaling across
                 <strong>4.6 decades</strong> of signal power.
               </li>
               <li>
-                <span class="ev-pill ev-pill--modeled">Modeled</span>
                 Translated measured receiver responsivity into <strong>1&ndash;5&nbsp;GBd PAM4/PAM8</strong> equalization models and an
                 <strong>8&ndash;16-channel WDM</strong> scaling path projecting <strong>80&ndash;160&nbsp;Gb/s</strong> gross throughput
                 at <strong>5&nbsp;GBd PAM4</strong> (up to <strong>240&nbsp;Gb/s</strong> PAM8).
               </li>
             </ul>
-            <figure class="research-figure">
-              <button type="button" class="fig-frame" data-lightbox-trigger aria-label="Enlarge Figure 2: 1550 nm Heterodyne SNR Linearity and Band-Limited PAM4 Equalization">
-                <img src="./figures/fig_coherent_snr_eq.png" alt="Two-panel plot showing 1550 nm heterodyne SNR linearity with 34.5 dB shot-noise clearance and PAM4 9-FFE plus 3-DFE channel equalization" width="2928" height="1092" decoding="async">
-              </button>
-              <figcaption class="fig-caption">
-                <span class="fig-tag">FIG. 02 &middot; BENCHMARK</span>
-                <span>(a) Coherent heterodyne linearity anchored to 1.03&nbsp;&mu;W LO parameters; (b) 9-FFE + 3-DFE PAM4 eye recovery (0.00 &rarr; 0.91 at 24&nbsp;dB SNR) below KP4 pre-FEC limit.</span>
-                <span class="fig-zoom-hint" aria-hidden="true">Click to enlarge</span>
-              </figcaption>
-            </figure>
           </article>
 
           <article class="research-card">
@@ -308,27 +285,15 @@
             </p>
             <ul class="research-list">
               <li>
-                <span class="ev-pill ev-pill--codesign">Modeled &amp; Simulated</span>
                 Co-designed <strong>50&nbsp;&Omega;</strong> flip-chip coplanar-waveguide (CPW) RF-photonic transitions and bias networks
-                with modeled <strong>DC&ndash;35+&nbsp;GHz</strong> crosstalk (<strong>&minus;44.5&nbsp;dB</strong> guard-grounded NEXT; <strong>9.6&nbsp;dB</strong> suppression vs. tight pitch) and simulated <strong>&lt;0.25&nbsp;dB</strong> bias-tee
+                with modeled <strong>DC&ndash;35+&nbsp;GHz</strong> crosstalk and simulated <strong>&lt;0.25&nbsp;dB</strong> bias-tee
                 insertion loss across <strong>5&nbsp;MHz&ndash;25&nbsp;GHz</strong> over <strong>240 ngspice Monte Carlo</strong> trials.
               </li>
               <li>
-                <span class="ev-pill ev-pill--codesign">FEA</span>
                 Evaluated flip-chip mount stress and assembly tolerances across <strong>300&nbsp;K&ndash;4&nbsp;K</strong> thermal cycling
                 via thermo-mechanical FEA (CalculiX/Gmsh) alongside CadQuery 3D mechanical modeling.
               </li>
             </ul>
-            <figure class="research-figure">
-              <button type="button" class="fig-frame" data-lightbox-trigger aria-label="Enlarge Figure 3: 50-Ohm CPW Impedance Synthesis, 240-Trial Bias-Tee Passband, and Coupled-Line Crosstalk">
-                <img src="./figures/fig_rf_cpw_si.png" alt="Three-panel RF signal integrity plot showing 50-ohm HR-Si and RT5880 CPW synthesis, 240-trial bias-tee insertion loss below 0.25 dB, and guard-grounded NEXT suppression to -44.5 dB" width="3600" height="1092" decoding="async">
-              </button>
-              <figcaption class="fig-caption">
-                <span class="fig-tag">FIG. 03 &middot; RF / SI MODEL</span>
-                <span>(a) Matched 50&nbsp;&Omega; HR-Si &amp; RT5880 CPW synthesis; (b) 240-trial bias-tee passband (0.209&nbsp;dB max loss); (c) guard-grounded NEXT suppression (&minus;44.5&nbsp;dB).</span>
-                <span class="fig-zoom-hint" aria-hidden="true">Click to enlarge</span>
-              </figcaption>
-            </figure>
           </article>
 
           <article class="research-card">
@@ -345,23 +310,12 @@
             </p>
             <ul class="research-list">
               <li>
-                <span class="ev-pill ev-pill--simulated">Simulated</span>
                 Modeled 3D FDTD fiber-to-chip coupling tolerances and nonlinear electro-thermal dynamics alongside separate
                 <strong>2-million-bit</strong> Monte Carlo BER and closed-loop CDR link studies, as well as modeled
                 <strong>50&nbsp;GBd PAM4</strong> equalization trade-offs targeting <strong>&lt;20&nbsp;aJ/bit</strong> optical energy.
               </li>
             </ul>
-            <figure class="research-figure">
-              <button type="button" class="fig-frame" data-lightbox-trigger aria-label="Enlarge Figure 4: 8 to 16 Channel C-Band WDM Throughput Scaling and High-Baud PAM4 Optical Energy vs. Channel Bandwidth">
-                <img src="./figures/fig_wdm_pam_energy.png" alt="Two-panel link budget plot showing 8 to 16 channel C-band WDM throughput scaling up to 240 Gb/s and modeled high-baud PAM4 received optical energy below 20 aJ/bit" width="2928" height="1092" decoding="async">
-              </button>
-              <figcaption class="fig-caption">
-                <span class="fig-tag">FIG. 04 &middot; LINK BUDGET</span>
-                <span>(a) 8&ndash;16-channel C-band WDM scaling (80&ndash;240&nbsp;Gb/s gross); (b) modeled 100&nbsp;Gb/s/lane PAM4 received optical energy vs. channel 3-dB bandwidth (&lt;20&nbsp;aJ/bit target region).</span>
-                <span class="fig-zoom-hint" aria-hidden="true">Click to enlarge</span>
-              </figcaption>
-            </figure>
-            <div class="pub-actions pub-actions--card-foot">
+            <div class="pub-actions">
               <a class="pub-link" href="https://github.com/kys1007-coder/optical-io-wdm-link-modeling" target="_blank" rel="noopener noreferrer">Open-Source Optical I/O &amp; WDM Link Modeling Code (GitHub) &#8599;</a>
             </div>
           </article>
@@ -815,19 +769,6 @@
       <div class="footer-copy">&copy; 2026 Youngseo Koh</div>
     </div>
   </footer>
-
-  <dialog id="fig-lightbox" class="fig-lightbox" aria-label="Enlarged technical figure">
-    <div class="fig-lightbox-inner">
-      <div class="fig-lightbox-bar">
-        <span id="fig-lightbox-tag" class="fig-tag">FIGURE</span>
-        <button type="button" id="fig-lightbox-close" class="fig-lightbox-close" aria-label="Close figure preview">Close &times;</button>
-      </div>
-      <div class="fig-lightbox-stage">
-        <img id="fig-lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
-      </div>
-      <p id="fig-lightbox-cap" class="fig-lightbox-cap"></p>
-    </div>
-  </dialog>
 
   <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
   <script src="./script.js" defer></script>
